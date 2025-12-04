@@ -1,0 +1,421 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Abu Horaira — Portfolio</title>
+  <meta name="description" content="Portfolio of Abu Horaira — Web Developer & Student" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    /* Premium Navy Dark theme — smooth & comfortable for reading */
+    :root{
+      --bg-0: #060814;          /* page background (very dark navy) */
+      --bg-1: #0b1220;          /* main container background */
+      --card: rgba(255,255,255,0.03);
+      --muted: #9aa4b2;
+      --text: #e6eef8;
+      --accent: linear-gradient(90deg,#7c3aed,#5b6df6);
+      --accent-solid: #7c3aed;
+      --glass: rgba(255,255,255,0.02);
+      --radius: 16px;
+      --shadow: 0 10px 30px rgba(2,6,23,0.6);
+    }
+
+    /* Reset & base */
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,Arial;
+      background:
+        radial-gradient(1200px 600px at 5% 10%, rgba(76,66,255,0.04), transparent 6%),
+        radial-gradient(900px 500px at 95% 90%, rgba(0,142,255,0.03), transparent 6%),
+        var(--bg-0);
+      color:var(--text);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.5;
+      padding:30px;
+    }
+    .container{max-width:1200px;margin:0 auto}
+
+    /* Header */
+    header{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:18px;
+      margin-bottom:30px;
+    }
+    .brand{display:flex;align-items:center;gap:14px}
+    .logo-img{
+      width:56px;height:56px;border-radius:12px;overflow:hidden;flex-shrink:0;
+      box-shadow:0 6px 18px rgba(11,18,32,0.6);
+      background:linear-gradient(135deg,#0f1724,#0b1324);
+      display:flex;align-items:center;justify-content:center;
+    }
+    .logo-img img{width:100%;height:100%;object-fit:cover;display:block}
+    .brand-name{line-height:1}
+    .brand-name .title{font-weight:700;font-size:16px}
+    .brand-name .subtitle{font-size:13px;color:var(--muted);margin-top:2px;max-width:420px}
+
+    nav{display:flex;gap:16px;align-items:center}
+    nav a{
+      color:var(--muted);
+      text-decoration:none;
+      padding:8px 12px;
+      border-radius:10px;
+      font-weight:600;
+      font-size:14px;
+    }
+    nav a.active,
+    nav a:hover{
+      color:var(--text);
+      background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.00));
+      box-shadow:0 6px 18px rgba(2,6,23,0.45);
+    }
+
+    /* Hero area */
+    .hero{
+      display:grid;
+      grid-template-columns:1fr 360px;
+      gap:28px;
+      align-items:start;
+      margin-bottom:28px;
+    }
+    .card{
+      background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);
+      padding:28px;border-radius:var(--radius);
+      box-shadow:var(--shadow);
+      border:1px solid rgba(255,255,255,0.02);
+    }
+    .intro h1{margin:0;font-size:40px;letter-spacing:-0.5px}
+    .intro p{color:var(--muted);margin-top:14px;white-space:pre-line;font-size:15px}
+    .cta{margin-top:20px;display:flex;gap:12px;flex-wrap:wrap}
+    .btn{
+      background:var(--accent); border:none; padding:10px 16px; border-radius:12px; color:white; cursor:pointer; font-weight:700;
+      box-shadow: 0 6px 18px rgba(92,56,236,0.14);
+    }
+    .btn.secondary{
+      background:transparent;
+      border:1px solid rgba(255,255,255,0.06);
+      color:var(--muted);
+      font-weight:600;
+    }
+
+    /* stats */
+    .stats{margin-top:20px;display:flex;gap:12px;flex-wrap:wrap}
+    .stat-card{
+      padding:12px;border-radius:12px;background:var(--card);display:flex;gap:12px;align-items:center;min-width:160px;
+      border:1px solid rgba(255,255,255,0.02);
+    }
+    .stat-card .num{font-weight:800;font-size:18px}
+
+    /* Profile card */
+    .profile{display:flex;flex-direction:column;gap:12px;align-items:center;text-align:center}
+    .profile img{width:140px;height:140px;border-radius:18px;object-fit:cover;border:1px solid rgba(255,255,255,0.03);box-shadow:0 12px 30px rgba(12,20,40,0.6)}
+    .profile .name{font-weight:700;font-size:20px}
+    .profile .links{display:flex;flex-direction:column;gap:8px;margin-top:6px}
+    .profile .links a{color:var(--accent-solid);text-decoration:none;font-weight:600}
+
+    /* Projects */
+    .section{margin-top:26px}
+    .section h2{margin:0 0 12px 0;font-size:22px}
+    .projects-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
+    .project{
+      padding:20px;border-radius:12px;background:linear-gradient(180deg, rgba(255,255,255,0.015), transparent);
+      transition:transform .18s ease, box-shadow .18s ease; border:1px solid rgba(255,255,255,0.015)
+    }
+    .project:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(3,8,20,0.6)}
+    .project h3{margin:6px 0 8px;font-size:18px}
+    .project p{color:var(--muted);font-size:14px}
+    .tags{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+    .tag{font-size:12px;padding:6px 10px;background:rgba(255,255,255,0.02);border-radius:999px;color:var(--muted)}
+
+    /* Skills */
+    .skills-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px;margin-top:18px}
+
+    /* Contact */
+    .contact-grid{display:grid;grid-template-columns:1fr 320px;gap:18px}
+    form{display:flex;flex-direction:column;gap:12px}
+    input,textarea{
+      background:transparent;border:1px solid rgba(255,255,255,0.04);padding:14px;border-radius:12px;color:var(--text);
+      outline:none;
+    }
+    input::placeholder, textarea::placeholder{color:rgba(154,164,178,0.55)}
+    textarea{min-height:140px}
+
+    /* small screens */
+    @media (max-width:980px){
+      .hero{grid-template-columns:1fr}
+      .contact-grid{grid-template-columns:1fr}
+    }
+    @media (max-width:560px){
+      nav{display:none}
+      body{padding:18px}
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- HEADER -->
+    <header>
+      <div class="brand">
+        <div class="logo-img" aria-hidden="true">
+          <!-- profile image (Google Drive direct-view link). Replace FILE_ID if needed -->
+          <img src="https://drive.google.com/uc?export=view&id=1Fv8_9kiqdQDN-8XOpmGbC6GgqevYPmH3" alt="Abu Horaira" />
+        </div>
+        <div class="brand-name">
+          <div class="title">Abu Horaira</div>
+          <div class="subtitle">Studies Computer Science &amp; Engineering at Daffodil International University</div>
+        </div>
+      </div>
+
+      <nav aria-label="Main navigation">
+        <a href="#home" class="active">Home</a>
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero" id="home">
+      <div class="card intro" role="region" aria-labelledby="introHeading">
+        <h1 id="introHeading">Hi — I'm Abu Horaira.</h1>
+        <p>
+I'm passionate about programming and technology. I already know C, C++, Python, Basic SQL, Basic HTML, CSS, JavaScript, and Cisco Networking. I love working with Machine Learning, AI, Deep Learning, and NLP.
+
+My tech journey started with curiosity about programming languages and understanding networking operations across Windows, Mac, and Linux systems.
+
+I specialize in modern web technologies including React, TypeScript, Node.js, and cloud platforms. I believe in writing clean, maintainable code and creating user experiences that are both beautiful and functional.
+
+When I'm not coding, I explore new technologies, contribute to open-source projects, and share knowledge through tech blogs and mentoring.
+        </p>
+
+        <div class="cta">
+          <button class="btn" id="viewProjects">See Projects</button>
+          <button class="btn secondary" id="downloadResume">Download Resume</button>
+        </div>
+
+        <div class="stats" aria-hidden="false">
+          <div class="stat-card" title="Projects completed">
+            <div class="num">3+</div>
+            <div style="color:var(--muted);font-size:13px">Projects completed</div>
+          </div>
+
+          <div class="stat-card" title="Lines of code">
+            <div class="num">2k+</div>
+            <div style="color:var(--muted);font-size:13px">Lines of code</div>
+          </div>
+        </div>
+      </div>
+
+      <aside class="card profile" aria-label="Profile">
+        <img src="https://drive.google.com/uc?export=view&id=1Fv8_9kiqdQDN-8XOpmGbC6GgqevYPmH3" alt="Abu Horaira photo" />
+        <div class="name" style="font-weight:700">Abu Horaira</div>
+
+        <div class="links" aria-hidden="false">
+          <a href="https://github.com/Horaira-s/my-first-step" target="_blank" rel="noopener">GitHub Profile</a>
+          <a href="https://www.linkedin.com/in/abu-horaira-79774b2b2/" target="_blank" rel="noopener">LinkedIn Profile</a>
+          <a href="https://www.facebook.com/horaira2219" target="_blank" rel="noopener">Facebook</a>
+          <a href="https://www.instagram.com/horaira2219/" target="_blank" rel="noopener">Instagram</a>
+          <a href="mailto:sarder2231514diu@gmail.com">sarder2231514diu@gmail.com</a>
+          <a href="https://wa.me/8801812324943" target="_blank" rel="noopener">WhatsApp: +8801812324943</a>
+          <a href="https://t.me/01812324943" target="_blank" rel="noopener">Telegram: 01812324943</a>
+        </div>
+      </aside>
+    </section>
+
+    <!-- PROJECTS -->
+    <section class="section" id="projects" aria-labelledby="projectsHeading">
+      <h2 id="projectsHeading">Projects</h2>
+
+      <div class="projects-grid" role="list">
+        <div class="project card" role="listitem">
+          <h3>Bank Loan Approval System</h3>
+          <p>An intelligent system that analyzes loan applications using Python to predict approval likelihood based on applicant data and financial history.</p>
+          <div class="tags"><span class="tag">Python</span><span class="tag">Machine Learning</span><span class="tag">Pandas</span><span class="tag">Scikit-learn</span></div>
+        </div>
+
+        <div class="project card" role="listitem">
+          <h3>Currency Converter</h3>
+          <p>A real-time currency converter web application with up-to-date exchange rates and a clean, user-friendly interface.</p>
+          <div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span><span class="tag">API</span></div>
+        </div>
+
+        <div class="project card" role="listitem">
+          <h3>Regional Language to Bangla Translator</h3>
+          <p>An NLP-powered ML system that translates regional languages to Bangla for better communication in multilingual communities.</p>
+          <div class="tags"><span class="tag">Python</span><span class="tag">NLP</span><span class="tag">TensorFlow</span></div>
+        </div>
+
+        <div class="project card" role="listitem">
+          <h3>Hematology Disorder Detection</h3>
+          <p>A deep learning and ML diagnostic model that classifies hematology disorders from lab data.</p>
+          <div class="tags"><span class="tag">Deep Learning</span><span class="tag">Medical AI</span></div>
+        </div>
+
+        <div class="project card" role="listitem">
+          <h3>Credit Card Fraud Detection</h3>
+          <p>An ML classification system that detects fraudulent credit card transactions with high accuracy.</p>
+          <div class="tags"><span class="tag">ML</span><span class="tag">Python</span></div>
+        </div>
+
+        <div class="project card" role="listitem">
+          <h3>Cloths Price Handling System</h3>
+          <p>An ML-based price prediction model for clothing items using historical trends.</p>
+          <div class="tags"><span class="tag">ML</span><span class="tag">Data Analysis</span></div>
+        </div>
+
+        <div class="project card" role="listitem">
+          <h3>World Navy Data Analysis</h3>
+          <p>Python-based analysis and visualization of global navy datasets.</p>
+          <div class="tags"><span class="tag">Data Science</span><span class="tag">Python</span></div>
+        </div>
+
+        <div class="project card" role="listitem">
+          <h3>Airline Management System</h3>
+          <p>A Python application managing flights, tickets, customers, and scheduling operations.</p>
+          <div class="tags"><span class="tag">Python</span><span class="tag">OOP</span></div>
+        </div>
+
+        <div class="project card" role="listitem">
+          <h3>Railway Ticket Booking System</h3>
+          <p>Console-based Python system for ticket reservation and schedule management.</p>
+          <div class="tags"><span class="tag">Python</span><span class="tag">Management</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section class="section" id="skills" aria-labelledby="skillsHeading">
+      <h2 id="skillsHeading">Skills &amp; Expertise</h2>
+      <p style="color:var(--muted);margin-bottom:12px">A comprehensive toolkit of technologies and skills I use to bring ideas to life</p>
+
+      <div class="skills-grid">
+        <div class="card">
+          <h3>AI App Development</h3>
+          <ul style="color:var(--muted);margin-left:18px">
+            <li>TensorFlow</li><li>PyTorch</li><li>AI Model Integration</li><li>Neural Networks</li><li>API Development</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>Programming Languages</h3>
+          <ul style="color:var(--muted);margin-left:18px">
+            <li>Python</li><li>C</li><li>C++</li><li>JavaScript</li><li>SQL</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>Big Data & IoT</h3>
+          <ul style="color:var(--muted);margin-left:18px">
+            <li>IoT Architecture</li><li>Sensor Integration</li><li>Big Data Analytics</li><li>Data Pipeline</li><li>Cisco Network</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>Machine Learning Projects</h3>
+          <ul style="color:var(--muted);margin-left:18px">
+            <li>Deep Learning</li><li>NLP</li><li>Scikit-learn</li><li>Data Science</li><li>Model Training</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>Python Backend</h3>
+          <ul style="color:var(--muted);margin-left:18px">
+            <li>Django</li><li>Flask</li><li>FastAPI</li><li>REST APIs</li><li>PostgreSQL</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>Web Development</h3>
+          <ul style="color:var(--muted);margin-left:18px">
+            <li>HTML</li><li>CSS</li><li>JavaScript</li><li>React</li><li>Responsive Design</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>Tools</h3>
+          <ul style="color:var(--muted);margin-left:18px">
+            <li>Git</li><li>GitHub</li><li>VS Code</li><li>Jupyter Notebook</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="section" id="contact" aria-labelledby="contactHeading">
+      <h2 id="contactHeading">Contact</h2>
+      <div class="contact-grid" style="margin-top:12px">
+        <div class="card">
+          <form id="contactForm">
+            <input id="name" placeholder="Your name" required />
+            <input id="email" placeholder="Your email" type="email" required />
+            <textarea id="message" placeholder="Message" required></textarea>
+            <div style="display:flex;gap:10px;margin-top:6px;flex-wrap:wrap">
+              <button class="btn" type="submit">Send Message</button>
+              <button class="btn secondary" type="button" id="clearForm">Clear</button>
+            </div>
+            <div id="formStatus" style="color:var(--muted);margin-top:10px"></div>
+          </form>
+        </div>
+
+        <aside class="card" style="display:flex;flex-direction:column;gap:10px">
+          <div><strong>Email</strong><div style="color:var(--muted)">sarder2231514diu@gmail.com</div></div>
+          <div><strong>Location</strong><div style="color:var(--muted)">Dhaka, Bangladesh</div></div>
+          <div><strong>Phone</strong><div style="color:var(--muted)">01609597801</div></div>
+          <div><strong>WhatsApp</strong><div style="color:var(--muted)"><a href="https://wa.me/8801812324943" target="_blank" rel="noopener" style="color:var(--muted);text-decoration:none">+8801812324943</a></div></div>
+          <div><strong>Telegram</strong><div style="color:var(--muted)"><a href="https://t.me/01812324943" target="_blank" rel="noopener" style="color:var(--muted);text-decoration:none">01812324943</a></div></div>
+        </aside>
+      </div>
+    </section>
+
+    <footer style="margin-top:28px;text-align:center;color:var(--muted)">
+      © <span id="year"></span> Abu Horaira · Built with ❤️
+    </footer>
+  </div>
+
+  <script>
+    // contact form (no backend) — validate and show a mock success message
+    (function(){
+      const form = document.getElementById('contactForm');
+      const status = document.getElementById('formStatus');
+      form.addEventListener('submit',(e)=>{
+        e.preventDefault();
+        const name = document.getElementById('name').value.trim();
+        const email = document.getElementById('email').value.trim();
+        const msg = document.getElementById('message').value.trim();
+        if(!name||!email||!msg){ status.textContent = 'Please fill in all fields.'; return; }
+        status.textContent = 'Sending message...';
+        setTimeout(()=>{
+          status.textContent = 'Message sent — I will reply soon!';
+          form.reset();
+        },900);
+      });
+      document.getElementById('clearForm').addEventListener('click',()=>{ form.reset(); status.textContent=''; });
+
+      document.getElementById('viewProjects').addEventListener('click',()=>{ document.getElementById('projects').scrollIntoView({behavior:'smooth'}); });
+
+      document.getElementById('downloadResume').addEventListener('click',(e)=>{ e.preventDefault();
+        const link = document.createElement('a'); link.href='#'; link.download='Abu_Horaira_Resume.pdf'; document.body.appendChild(link); link.click(); link.remove();
+      });
+
+      document.getElementById('year').textContent = new Date().getFullYear();
+    })();
+  </script>
+</body>
+</html>
+
+echo "# Portfolio" >> README.md
+git init
+git add README.md
+git commit -m "first commit"
+git branch -M main
+git remote add origin https://github.com/Horaira-s/Portfolio.git
+git push -u origin main
+
+git remote add origin https://github.com/Horaira-s/Portfolio.git
+git branch -M main
+git push -u origin main
